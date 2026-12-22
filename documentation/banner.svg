@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="TraceForge: Discover, Understand, Test, Generate, Secure">
+  <rect width="1200" height="320" rx="20" fill="#0a0d13"/>
+  <g fill="none" stroke="#1b2130" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M150 0V320M300 0V320M450 0V320M600 0V320M750 0V320M900 0V320M1050 0V320"/>
+  </g>
+  <g transform="translate(80 86)">
+    <rect width="148" height="148" rx="32" fill="#11151d" stroke="#232a38"/>
+    <path d="M28 42h50l19 32h23M78 42v64h-28" fill="none" stroke="#f5a524" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="28" cy="42" r="13" fill="#f5a524"/>
+    <circle cx="120" cy="74" r="13" fill="#5eead4"/>
+    <circle cx="50" cy="106" r="13" fill="#f5a524"/>
+  </g>
+  <g font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <text x="274" y="148" font-size="76" font-weight="700" fill="#e6e9ef">Trace<tspan fill="#f5a524">Forge</tspan></text>
+    <text x="278" y="194" font-size="27" fill="#8b94a7">API Discovery &amp; Intelligence Studio</text>
+    <text x="278" y="240" font-size="21" fill="#5eead4" letter-spacing="1">Discover. Understand. Test. Generate. Secure.</text>
+  </g>
+  <g font-family="'Cascadia Code', Consolas, monospace" font-size="15">
+    <g transform="translate(910 74)"><rect width="220" height="34" rx="8" fill="#11151d" stroke="#232a38"/><text x="14" y="22" fill="#5aa9f5">GET</text><text x="62" y="22" fill="#e6e9ef">/api/products</text></g>
+    <g transform="translate(940 126)"><rect width="220" height="34" rx="8" fill="#11151d" stroke="#232a38"/><text x="14" y="22" fill="#3ecf8e">POST</text><text x="62" y="22" fill="#e6e9ef">/api/cart</text></g>
+    <g transform="translate(910 178)"><rect width="220" height="34" rx="8" fill="#11151d" stroke="#232a38"/><text x="14" y="22" fill="#5aa9f5">GET</text><text x="62" y="22" fill="#e6e9ef">/api/me</text><text x="178" y="22" fill="#f5a524">auth</text></g>
+    <g transform="translate(940 230)"><rect width="220" height="34" rx="8" fill="#11151d" stroke="#232a38"/><text x="14" y="22" fill="#f2637a">DEL</text><text x="62" y="22" fill="#e6e9ef">/api/cart/{id}</text></g>
+  </g>
+</svg>
