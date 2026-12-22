@@ -9,6 +9,8 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PLAYWRIGHT_BROWSERS_PATH=/ms-playwright TRACEFORGE_USE_KEYRING=false
 WORKDIR /app
 COPY backend/requirements.txt backend/
+# Playwright's bundled Node needs libatomic, which the slim image does not ship.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir -r backend/requirements.txt "psycopg[binary]>=3.2" "redis>=5.2" \
     && playwright install --with-deps chromium
 COPY backend/ backend/

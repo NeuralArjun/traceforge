@@ -19,6 +19,7 @@
 <p align="center">
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-what-you-get">Features</a> ·
+  <a href="#-how-to-use-it-step-by-step">How to use</a> ·
   <a href="#-screenshots">Screenshots</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-safety-by-design">Safety</a> ·
@@ -94,6 +95,87 @@ Published on 127.0.0.1:8000 only. The code sandbox is unavailable inside the con
 the host Docker socket is deliberately not mounted.
 
 </details>
+
+## 📖 How to use it, step by step
+
+The steps below use the bundled sample shop, so you can try everything without touching a real
+site. Complete the [quick start](#-quick-start) first. For your own site, use its host name and
+only proceed if you have permission.
+
+### 1. Create your account and a project
+Open http://127.0.0.1:8000, choose **First time here? Create an account**, and use a password of
+at least 10 characters. Then go to **Projects**, enter a **New project name** and select
+**Create project**.
+
+### 2. Authorize the target
+On the same page, under **Authorized domains**, enter host `127.0.0.1` and port `8765`, tick
+**I own this site or have permission to analyze it**, and select **Authorize domain**. Leave the
+port empty for a normal public website. Nothing outside this list is ever requested.
+
+### 3. Discover
+Open **API Discovery**, enter the **Start URL** `http://127.0.0.1:8765/` and, if you like, what
+you want to learn. **Check compatibility** tests the address. **Open browser and capture** starts
+recording.
+
+### 4. Browse
+In **Browser Studio**, click inside the live view to use the site: press its buttons, search,
+page through lists. Each request appears on the right. For help, pick an AI provider, select
+**Suggest step**, then **Approve and run**. Select **End session** when you are done.
+
+> Signing in to a site? Do it yourself in the live view. TraceForge does not bypass logins,
+> CAPTCHA or MFA.
+
+### 5. Inspect the traffic
+**Network Inspector** lists every request with secrets removed. Filter by method, status or type,
+open a row for headers, body and preview, and export a HAR file. You can also import a HAR file
+from **API Discovery**.
+
+### 6. Explore the API
+**API Explorer** groups requests into endpoints with their parameters, schemas, authentication
+and pagination. **Open in Playground** turns one into a ready-to-send request.
+
+### 7. Ask the AI engineer
+In **AI Engineer**, ask questions such as *Which endpoints require authentication?* or *Why would
+a request get a 403?* Answers link to the requests and endpoints they rely on.
+
+### 8. Generate an SDK
+In **SDK Generator**, choose a language and select **Generate**. Read the files, then download one
+file or the **ZIP**. **Run tests** needs Docker and asks for your approval.
+
+### 9. Write the documentation
+In **Documentation**, select **Generate from inventory**. Use the **Viewer**, **Edit** and
+**Markdown** tabs, **Validate** your changes, **Save**, and export as YAML, JSON, Markdown or
+JSON Schemas.
+
+### 10. Test requests
+In **API Playground**, set the method and URL, add query, headers, body, authentication and
+assertions, then **Send**. Store tokens as secret **Environment variables** and use them as
+`{{token}}`. PUT, PATCH and DELETE ask for confirmation. The **Code** tab exports cURL, Python,
+JavaScript or TypeScript.
+
+### 11. Check security
+In **Security Center**, select **Scan traffic and SDKs**. Paste source files or a
+`requirements.txt` / `package.json` to scan code and dependencies.
+
+### 12. Detect changes
+Capture the same site again after it changes, open **Change Intelligence**, pick **Before** and
+**After**, and select **Compare**. Review the breaking changes, then approve SDK regeneration.
+To try it, restart the sample shop with `--v2`:
+
+```powershell
+backend\.venv\Scripts\python scripts\sample_site.py --port 8765 --v2
+```
+
+(Run `scripts\run.ps1` without `-Sample` for this, with `TRACEFORGE_LOCAL_TARGETS=127.0.0.1:8765`
+in `.env`.)
+
+### 13. Automate
+In **Automation Studio**, add nodes such as **+ HTTP request**, **+ Manual approval** and
+**+ Generate SDK**, then **Save** and **Run**. A schedule runs only if you set an interval.
+
+### 14. Export and publish
+**Projects → Export** downloads a project. The **GitHub** panel publishes generated SDKs after
+you review the file list; it needs the [GitHub CLI](documentation/INSTALL_WINDOWS.md#4-publishing-to-github).
 
 ## 📸 Screenshots
 
