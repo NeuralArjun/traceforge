@@ -85,7 +85,7 @@ For local models run `ollama serve`. Set `TRACEFORGE_LOCAL_ONLY=true` to block c
 </details>
 
 <details>
-<summary><b>Run with Docker (not yet verified)</b></summary>
+<summary><b>Run with Docker (image build verified; Compose not yet run)</b></summary>
 
 ```
 docker compose up --build
@@ -224,12 +224,12 @@ Read the [security policy](SECURITY.md), including its limits.
 
 Version 1.0.0, first release. What has and has not been checked:
 
-| Verified locally | Not yet verified |
+| Verified | Not yet verified |
 |---|---|
-| 46 backend tests, 81% line coverage | Go, PHP and Ruby SDK tests |
-| 4 frontend tests and 1 end-to-end browser journey | Docker image, Compose and the code sandbox |
-| Python, JS, TS, Java, C#, PowerShell SDK tests | PostgreSQL, Redis, real Claude and Ollama |
-| Windows setup and run scripts | In-app GitHub publishing, independent security review |
+| Backend, frontend and end-to-end tests on Windows and Ubuntu (CI) | Running the container, and Docker Compose |
+| SDK tests for all 9 languages (PowerShell on Windows, the rest also on Ubuntu) | The code sandbox |
+| Docker image builds (CI) | PostgreSQL, Redis, real Claude and Ollama |
+| Windows setup and run scripts, 81% backend line coverage | In-app GitHub publishing, independent security review |
 
 Details are in the [testing report](documentation/REPORT.md).
 

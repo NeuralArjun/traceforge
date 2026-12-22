@@ -12,16 +12,21 @@
 | `scripts/setup.ps1`, `scripts/run.ps1 -Sample` | ran; app, API docs and sample shop answered |
 | Generated SDK tests | Python, JavaScript, TypeScript, Java, C#, PowerShell passed |
 
+## GitHub Actions (first runs, 2026-12-23)
+
+- Ubuntu and Windows jobs passed: backend tests, frontend tests, build and end-to-end.
+- Ubuntu backend tests: 48 passed, 1 skipped (PowerShell). Go, PHP and Ruby SDK tests ran there.
+- The Docker build first failed (`libatomic1` missing from the slim image) and passes after the fix.
+
 ## Not verified
 
-- **Go, PHP and Ruby SDKs:** generated, but their tests have never run (no toolchain here).
 - **Sandbox:** its refusal logic exists, but no container has been run. Runtime images were not downloaded.
-- **Docker image and Compose:** never built.
+- **Running the container and Compose:** the image builds in CI but has not been started.
 - **PostgreSQL and Redis:** code paths exist, never run.
 - **Real Claude and Ollama:** tested only against a local mock server.
 - **OSV dependency scan:** tested only against a mock server.
 - **GitHub publishing:** `gh` is not installed; only the approval and missing-sign-in errors are tested.
-- **CI and release workflows:** never run.
+- **Release workflow:** never run.
 - **Review:** no independent code review or security review, and no accessibility audit.
 - Tests were mostly written after the code, not test-first.
 - `backend/app/generators/sdk/compiled.py` is 878 lines, over the 800-line target; splitting it is still to do.
@@ -33,7 +38,7 @@
 | Discovery, Browser Studio | working | live view is a screencast of a headless browser by default |
 | Network Inspector, API Explorer | working | capture names use UTC, other times are local |
 | AI Engineer and assistant | working with built-in analysis | real providers unverified |
-| SDK Factory | 9 languages generated | 3 untested, see above |
+| SDK Factory | 9 languages generated and tested | tested against the sample shop's API only |
 | Documentation Studio | working | |
 | API Playground | working | |
 | Security Center | working | redaction and scanning are pattern based; export warning is a note, not a prompt |
