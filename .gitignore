@@ -1,0 +1,29 @@
+# secrets and local data: never commit
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.key
+*.har
+
+# generated output
+generated_sdks/*
+!generated_sdks/.gitkeep
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.e2e-data/
+
+# tools
+.code-review-graph/

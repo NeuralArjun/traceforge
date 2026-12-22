@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0d13;
+  --panel: #11151d;
+  --raised: #171c27;
+  --line: #232a38;
+  --text: #e6e9ef;
+  --muted: #8b94a7;
+  --accent: #f5a524;
+  --accent-ink: #1a1204;
+  --ok: #3ecf8e;
+  --warn: #f5a524;
+  --bad: #f2637a;
+  --info: #5aa9f5;
+  color-scheme: dark;
+}
+.light {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --raised: #f0f2f5;
+  --line: #dde1e8;
+  --text: #151922;
+  --muted: #5d6678;
+  --accent: #b86e00;
+  --accent-ink: #ffffff;
+  --ok: #0f8a57;
+  --warn: #9a5b00;
+  --bad: #c22743;
+  --info: #1668b8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+* { border-color: var(--line); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button:not(:disabled), select, summary { cursor: pointer; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+.page-enter { animation: enter 0.18s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+.react-flow__node { color: #111; }

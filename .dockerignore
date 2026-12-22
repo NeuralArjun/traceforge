@@ -1,0 +1,16 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.code-review-graph
+frontend/dist
+frontend/.e2e-data
+frontend/test-results
+data
+generated_sdks
+.env
+.env.*
+**/*.db
+**/*.key
+**/*.har
+.git
